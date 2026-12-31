@@ -1,0 +1,58 @@
+[
+  {
+    "category": "prints",
+    "image": "images/prints/P01.jpg",
+    "title": "La frequenza di un brutto sogno",
+    "year": "2025",
+    "technique": "Acquaforte"
+  },
+  {
+    "category": "prints",
+    "image": "images/prints/P02.jpg",
+    "title": "La fedeltà dell'occhio chiuso",
+    "year": "2025",
+    "technique": "Acquaforte"
+  },
+  {
+    "category": "prints",
+    "image": "images/prints/P03.jpg",
+    "title": "Inanimati per natura",
+    "year": "2026",
+    "technique": "Acquaforte"
+  },
+    {
+    "category": "prints",
+    "image": "images/prints/P04.jpg",
+    "title": "Fuori dal tempo",
+    "year": "2026",
+    "technique": "Acquaforte"
+  },
+    {
+    "category": "graphic",
+    "image": "images/graphic/G01.png",
+    "title": "Holy King Lothric, last hope og his line",
+    "year": "2026",
+    "technique": "GIMP"
+  },
+    {
+    "category": "graphic",
+    "image": "images/graphic/G02.png",
+    "title": "Death Machine",
+    "year": "2026",
+    "technique": "GIMP"
+  },
+    {
+    "category": "graphic",
+    "image": "images/graphic/P03.jpg",
+    "title": "Sole morente",
+    "year": "2026",
+    "technique": "GIMP DesignCraft"
+  },
+    {
+    "category": "mixed-media",
+    "image": "images/mixed-media/P03.jpg",
+    "title": "Prospetti",
+    "year": "2026",
+    "technique": "Acquerello"
+  }
+]
