@@ -260,7 +260,15 @@
     document.querySelectorAll("[data-it][data-en]").forEach(el => {
       el.textContent = el.dataset[lang];
     });
-    document.querySelector("#bio").textContent = bioText[lang];
+    const bio = document.querySelector("#bio");
+bio.innerHTML = bioText[lang]
+  .split("\n\n")
+  .map(paragraph => `<p>${paragraph.replace(
+    /\b(e|o|ma|ed|né|che|and|or|but)\s+/gi,
+    "$1\u00a0"
+  )}</p>`)
+  .join("");
+
     document.querySelectorAll(".lang button").forEach(button => {
       button.classList.toggle("active", button.dataset.lang === lang);
     });
