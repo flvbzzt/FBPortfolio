@@ -264,7 +264,7 @@
 bio.innerHTML = bioText[lang]
   .split("\n\n")
   .map(paragraph => `<p>${paragraph.replace(
-    /\b(e|o|ma|ed|né|che|and|or|but|un|con|di|la|una)\s+/gi,
+    /\b(e|o|ma|ed|né|che|and|or|but|un|con|di|la|una|at|in)\s+/gi,
     "$1\u00a0"
   )}</p>`)
   .join("");
