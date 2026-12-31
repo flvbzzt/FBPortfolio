@@ -254,9 +254,10 @@ async function loadWorks() {
           button.setAttribute("aria-label", work.title);
 
           const img = document.createElement("img");
-          img.src = work.image;
+          img.src = work.thumbnail || work.image;
           img.alt = work.title;
           img.loading = "lazy";
+          img.decoding = "async";
 
           const caption = document.createElement("figcaption");
           caption.textContent = [work.title, work.year].filter(Boolean).join(" · ");
