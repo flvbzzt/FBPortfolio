@@ -1,6 +1,7 @@
 [
   {
     "category": "prints",
+    "thumbnail": "images/prints/P01-thumb.jpg",
     "image": "images/prints/P01.jpg",
     "title": "La frequenza di un brutto sogno",
     "year": "2025",
@@ -8,6 +9,7 @@
   },
   {
     "category": "prints",
+    "thumbnail": "images/prints/P02-thumb.jpg",
     "image": "images/prints/P02.jpg",
     "title": "La fedeltà dell'occhio chiuso",
     "year": "2025",
@@ -15,6 +17,7 @@
   },
   {
     "category": "prints",
+    "thumbnail": "images/prints/P03-thumb.jpg",
     "image": "images/prints/P03.jpg",
     "title": "Inanimati per natura",
     "year": "2026",
@@ -22,6 +25,7 @@
   },
     {
     "category": "prints",
+    "thumbnail": "images/prints/P04-thumb.jpg",
     "image": "images/prints/P04.jpg",
     "title": "Fuori dal tempo",
     "year": "2026",
@@ -29,6 +33,7 @@
   },
     {
     "category": "graphic",
+    "thumbnail": "images/graphic/G01-thumb.png",
     "image": "images/graphic/G01.png",
     "title": "Holy King Lothric, last hope of his line",
     "year": "2026",
@@ -36,6 +41,7 @@
   },
     {
     "category": "graphic",
+    "thumbnail": "images/graphic/G02-thumb.png",
     "image": "images/graphic/G02.png",
     "title": "Death Machine",
     "year": "2026",
@@ -43,6 +49,7 @@
   },
     {
     "category": "graphic",
+    "thumbnail": "images/prints/G03-thumb.jpg",
     "image": "images/graphic/G03.jpg",
     "title": "Sole morente",
     "year": "2026",
@@ -50,6 +57,7 @@
   },
     {
     "category": "mixed-media",
+    "thumbnail": "images/mixed-media/M01-thumb.png",
     "image": "images/mixed-media/M01.png",
     "title": "Prospetti",
     "year": "2026",
