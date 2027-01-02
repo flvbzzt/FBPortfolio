@@ -65,6 +65,14 @@
   },
     {
     "category": "mixed-media",
+    "thumbnail": "images/mixed-media/M02-thumb.jpg",
+    "image": "images/mixed-media/M02.jpg",
+    "title": "Incerte relazioni",
+    "year": "2027",
+    "technique": "Pastelli e acrilici su carta"
+  }, 
+    {
+    "category": "mixed-media",
     "thumbnail": "images/mixed-media/M01-thumb.png",
     "image": "images/mixed-media/M01.png",
     "title": "Prospetti",
