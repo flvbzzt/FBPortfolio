@@ -121,7 +121,7 @@
     .viewer img { max-width: 94vw; max-height: 88vh; object-fit: contain; }
     }
     .viewer img.loading {
-     visibility: hidden;
+      display: none !important;
     }
     .close {
       position: absolute; top: 18px; right: 22px; border: 0; color: white;
@@ -323,7 +323,8 @@ bio.innerHTML = bioText[lang]
 function openViewer(src, alt) {
   const token = ++imageLoadToken;
 
-  // Nasconde subito l'immagine precedente
+  // Svuota subito l'immagine precedente
+  lightboxImg.removeAttribute("src");
   lightboxImg.classList.add("loading");
   lightboxImg.alt = alt || "";
 
@@ -332,10 +333,9 @@ function openViewer(src, alt) {
   const preload = new Image();
 
   preload.onload = () => {
-    // Evita che un caricamento precedente sovrascriva la selezione più recente
     if (token !== imageLoadToken) return;
 
-    lightboxImg.src = src;
+    lightboxImg.src = preload.src;
     lightboxImg.classList.remove("loading");
   };
 
@@ -347,6 +347,7 @@ function openViewer(src, alt) {
 
   preload.src = src;
 }
+
 
   document.querySelector(".close").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", event => {
