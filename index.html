@@ -318,12 +318,36 @@ bio.innerHTML = bioText[lang]
 
   const lightbox = document.querySelector("#lightbox");
   const lightboxImg = lightbox.querySelector("img");
-  function openViewer(src, alt) {
-    if (src) lightboxImg.src = src;
-    else lightboxImg.removeAttribute("src");
-    lightboxImg.alt = alt;
-    lightbox.showModal();
-  }
+  let imageLoadToken = 0;
+
+function openViewer(src, alt) {
+  const token = ++imageLoadToken;
+
+  // Nasconde subito l'immagine precedente
+  lightboxImg.classList.add("loading");
+  lightboxImg.alt = alt || "";
+
+  if (!lightbox.open) lightbox.showModal();
+
+  const preload = new Image();
+
+  preload.onload = () => {
+    // Evita che un caricamento precedente sovrascriva la selezione più recente
+    if (token !== imageLoadToken) return;
+
+    lightboxImg.src = src;
+    lightboxImg.classList.remove("loading");
+  };
+
+  preload.onerror = () => {
+    if (token === imageLoadToken) {
+      lightboxImg.classList.remove("loading");
+    }
+  };
+
+  preload.src = src;
+}
+
   document.querySelector(".close").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", event => {
     if (event.target === lightbox) lightbox.close();
