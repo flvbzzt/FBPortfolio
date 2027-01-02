@@ -123,7 +123,32 @@
     .viewer img.loading {
       display: none !important;
     }
-    .close {
+    .viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: rgba(255, 255, 255, .18);
+  color: white;
+  font-size: 3rem;
+  line-height: 1;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.viewer-nav:hover {
+  background: rgba(255, 255, 255, .32);
+}
+
+.viewer-nav.prev { left: 18px; }
+.viewer-nav.next { right: 18px; }
+
+@media (max-width: 600px) {
+  .viewer-nav { font-size: 2.2rem; padding: 8px 12px; }
+  .viewer-nav.prev { left: 8px; }
+  .viewer-nav.next { right: 8px; }
+}
+.close {
       position: absolute; top: 18px; right: 22px; border: 0; color: white;
       background: transparent; font-size: 2rem; cursor: pointer;
     }
@@ -220,10 +245,12 @@
 <footer><div class="wrap">Flavio Bozzato · Portfolio</div></footer>
 
 <dialog id="lightbox" aria-label="Immagine ingrandita">
-  <div class="viewer">
-    <button class="close" aria-label="Close" type="button">×</button>
-    <img src="" alt="">
-  </div>
+   <div class="viewer">
+   <button class="close" aria-label="Chiudi" type="button">×</button>
+   <button class="viewer-nav prev" aria-label="Immagine precedente" type="button">‹</button>
+   <img src="" alt="">
+   <button class="viewer-nav next" aria-label="Immagine successiva" type="button">›</button>
+ </div>
 </dialog>
 
 <script>
@@ -233,6 +260,10 @@ const categories = [
   { id: "mixed-media", name: "Mixed Media" }
 ];
 
+let allWorks = [];
+let currentWorkIndex = 0;
+let imageLoadToken = 0;
+
 async function loadWorks() {
   const gallery = document.querySelector("#gallery");
 
@@ -241,6 +272,7 @@ async function loadWorks() {
     if (!response.ok) throw new Error("Impossibile caricare works.json");
 
     const works = await response.json();
+    allWorks = works;
 
     categories.forEach(category => {
       const group = document.createElement("div");
@@ -267,7 +299,11 @@ async function loadWorks() {
           caption.textContent = [work.title, work.year].filter(Boolean).join(" · ");
 
           button.append(img, caption);
-          button.addEventListener("click", () => openViewer(work.image, work.title));
+          button.addEventListener("click", () => {
+  const index = allWorks.indexOf(work);
+  if (index !== -1) openViewer(index);
+});
+
           grid.appendChild(button);
         });
 
@@ -320,21 +356,21 @@ bio.innerHTML = bioText[lang]
   const lightboxImg = lightbox.querySelector("img");
   let imageLoadToken = 0;
 
-function openViewer(src, alt) {
+function showWork(index) {
+  if (!allWorks.length) return;
+
+  currentWorkIndex = (index + allWorks.length) % allWorks.length;
+  const work = allWorks[currentWorkIndex];
   const token = ++imageLoadToken;
 
-  // Svuota subito l'immagine precedente
   lightboxImg.removeAttribute("src");
   lightboxImg.classList.add("loading");
-  lightboxImg.alt = alt || "";
-
-  if (!lightbox.open) lightbox.showModal();
+  lightboxImg.alt = work.title || "";
 
   const preload = new Image();
 
   preload.onload = () => {
     if (token !== imageLoadToken) return;
-
     lightboxImg.src = preload.src;
     lightboxImg.classList.remove("loading");
   };
@@ -345,11 +381,36 @@ function openViewer(src, alt) {
     }
   };
 
-  preload.src = src;
+  preload.src = work.image;
 }
 
+function openViewer(index) {
+  showWork(index);
+  if (!lightbox.open) lightbox.showModal();
+}
+
+function showPrevious() {
+  showWork(currentWorkIndex - 1);
+}
+
+function showNext() {
+  showWork(currentWorkIndex + 1);
+}
 
   document.querySelector(".close").addEventListener("click", () => lightbox.close());
+  document.querySelector(".viewer-nav.prev")
+  .addEventListener("click", showPrevious);
+
+  document.querySelector(".viewer-nav.next")
+  .addEventListener("click", showNext);
+
+  document.addEventListener("keydown", event => {
+  if (!lightbox.open) return;
+
+  if (event.key === "ArrowLeft") showPrevious();
+  if (event.key === "ArrowRight") showNext();
+});
+
   lightbox.addEventListener("click", event => {
     if (event.target === lightbox) lightbox.close();
   });
