@@ -1,6 +1,14 @@
 [
   {
     "category": "prints",
+    "thumbnail": "images/prints/P05-thumb.jpg",
+    "image": "images/prints/P05.jpg",
+    "title": "Al di là",
+    "year": "2025",
+    "technique": "Puntasecca e bulino su carta fatta a mano"
+  },
+  {
+    "category": "prints",
     "thumbnail": "images/prints/P01-thumb.jpg",
     "image": "images/prints/P01.jpg",
     "title": "La frequenza di un brutto sogno",
